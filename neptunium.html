@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neptuni (Neptunium — Np - 93) | Họ Actini & Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        cherenkov: {
+                            DEFAULT: '#38bdf8',
+                            glow: '#7dd3fc',
+                            teal: '#2dd4bf',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thẻ kính mờ đồng nhất giao diện nền tối sâu Deep Slate / Obsidian */
+        .glass-panel {
+            background: rgba(12, 19, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-panel-glow {
+            background: linear-gradient(155deg, rgba(56, 189, 248, 0.12), rgba(12, 19, 34, 0.92) 48%, rgba(168, 85, 247, 0.12));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(192, 132, 252, 0.30);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-cherenkov selection:text-slate-950">
+
+    <!-- 1. Thanh điều hướng dính (sticky) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Huy hiệu nhận diện 93 Np — Neptunium -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cherenkov/25 via-cherenkov-teal/20 to-radiant/30 border border-cherenkov-glow/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(56,189,248,0.32)] group-hover:border-radiant-bright transition-all">
+                        <span class="text-[10px] font-mono leading-none text-cherenkov-glow font-bold">93</span>
+                        <span class="text-base font-extrabold leading-tight text-white">Np</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-cherenkov-glow via-cherenkov-teal to-radiant-bright block leading-none">
+                            93 Np — Neptunium
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Actinide · Chu kỳ 7 · Nguyên tố siêu urani đầu tiên</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cherenkov-glow hover:bg-slate-900/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Mô hình nguyên tử</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-cherenkov-glow hover:text-white bg-cherenkov/10 border border-cherenkov/30 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-cherenkov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3h6"></path>
+                            <path d="M10 9V3"></path>
+                            <path d="M14 9V3"></path>
+                            <path d="M6.2 18.4 10 9h4l3.8 9.4A2 2 0 0 1 15.95 21H8.05a2 2 0 0 1-1.85-2.6Z"></path>
+                        </svg>
+                        <span>Phòng thí nghiệm</span>
+                    </a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Tính chất &amp; An toàn</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cherenkov-glow">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Mô hình nguyên tử</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cherenkov-glow hover:bg-slate-800">Phòng thí nghiệm</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Tính chất &amp; An toàn</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền xanh dương – ngọc lam – tím bức xạ -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-cherenkov/12 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-radiant/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Lịch sử khám phá, đặc tính vật lý & đồng vị -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-cherenkov-glow/40 text-cherenkov-glow text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(56,189,248,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-cherenkov-teal animate-pulse"></span>
+                        93 Np — Neptunium · Actinide · Chu kỳ 7 · Nguyên tố siêu urani đầu tiên
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Neptuni <span class="text-transparent bg-clip-text bg-gradient-to-r from-cherenkov-glow via-cherenkov-teal to-radiant-bright">(Neptunium — Np)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Neptuni</strong> (ký hiệu <strong class="text-cherenkov-glow font-mono">Np</strong>, số hiệu nguyên tử <strong class="text-radiant-bright font-mono">93</strong>) là <strong class="text-white">kim loại phóng xạ thuộc họ Actini</strong> và là <strong class="text-cherenkov-teal">nguyên tố siêu urani đầu tiên</strong> được phát hiện vào năm <span class="font-mono text-white">1940</span> bởi <strong class="text-white">Edwin McMillan</strong> và <strong class="text-white">Philip H. Abelson</strong> tại <strong class="text-slate-100">Phòng thí nghiệm Bức xạ Berkeley</strong>. Nguyên tố được đặt tên theo hành tinh <strong class="text-cherenkov-glow">Sao Hải Vương (Neptune)</strong> — hành tinh nằm ngay sau Sao Thiên Vương (Uranus), tương ứng với vị trí của Neptuni ngay sau Urani trong bảng tuần hoàn.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Trong tự nhiên, Neptuni chỉ xuất hiện với <strong class="text-slate-200">lượng vết cực nhỏ</strong> do quá trình bắt neutron trên <span class="font-mono text-cherenkov-glow">²³⁸U</span> và phân rã phóng xạ của các hạt nhân liên quan (như phân rã <span class="font-mono text-radiant-bright">²⁴¹Am</span>). Đồng vị đặc trưng và sống thọ nhất của nó là <strong class="text-cherenkov-glow font-mono">²³⁷Np</strong> với chu kỳ bán rã <strong class="text-cherenkov-teal font-mono">~2.144 × 10⁶ năm</strong>, bên cạnh đồng vị trung gian quan trọng <strong class="text-radiant-bright font-mono">²³⁹Np</strong> (<span class="font-mono text-slate-300">T₁/₂ ≈ 2.356 ngày</span>) hình thành trong chuỗi <span class="font-mono text-slate-200">²³⁸U → ²³⁹U → ²³⁹Np → ²³⁹Pu</span>.
+                    </p>
+
+                    <!-- 3 Thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass-panel rounded-2xl p-4 hover:border-cherenkov-glow/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Đồng vị đặc trưng ²³⁷Np</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-cherenkov-glow">T₁/₂ ≈ 2.144 × 10⁶ năm</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">²³⁹Np: T₁/₂ ≈ 2.356 ngày</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-cherenkov-teal/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Khối lượng riêng (pha trực thoi)</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-cherenkov-teal">~20.45 g/cm³</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Nóng chảy ~644 °C</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-radiant-bright/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Số oxy hóa phổ biến</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-radiant-bright">+3, +4, +5, +6, +7</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Đặc trưng +5 dạng NpO₂⁺</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố chuẩn bảng tuần hoàn 93 Np & Bảng 8 thông số lý - hóa -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(56,189,248,0.16)] relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cherenkov-glow via-cherenkov-teal to-radiant-bright"></div>
+
+                        <!-- Ô nguyên tố chuẩn bảng tuần hoàn 93 Np -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-cherenkov-glow/40 rounded-2xl p-5 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-radiant/30 via-cherenkov-teal/20 to-cherenkov/25 rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-cherenkov-glow">93</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/35">Actinide • Chu kỳ 7</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-cherenkov-glow to-radiant-bright block my-1 drop-shadow-[0_0_16px_rgba(125,211,252,0.45)]">Np</span>
+                                <span class="text-sm font-semibold text-white block">Neptuni (Neptunium)</span>
+                                <span class="text-xs font-mono text-slate-400">[Rn] 5f⁴ 6d¹ 7s² • Siêu urani</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~237 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>23</div>
+                                <div>8</div>
+                                <div class="text-cherenkov-teal font-bold">2</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng 8 thông số lý - hóa trọng tâm -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-cherenkov-glow mb-2.5 flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            8 Thông số lý – hóa trọng tâm
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguyên tử khối chuẩn/đồng vị</span>
+                                <span class="font-mono font-bold text-cherenkov-glow text-right">~237 u (²³⁷Np)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-radiant-bright text-right">[Rn] 5f⁴ 6d¹ 7s²</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Đồng vị đặc trưng</span>
+                                <span class="font-mono text-xs font-semibold text-white text-right">²³⁷Np · T₁/₂ ≈ 2.144 × 10⁶ năm</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-cherenkov-teal text-right">~644 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ sôi</span>
+                                <span class="font-mono font-semibold text-cherenkov-teal text-right">~4174 °C (tham khảo ~3902–4174 °C)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Khối lượng riêng (trực thoi)</span>
+                                <span class="font-mono font-semibold text-cherenkov-glow text-right">~20.45 g/cm³</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Số oxy hóa phổ biến</span>
+                                <span class="font-mono text-xs font-semibold text-radiant-bright text-right">+3, +4, +5, +6, +7 (đặc trưng +5: NpO₂⁺)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguồn gốc</span>
+                                <span class="text-right text-slate-300 text-xs">Phản ứng hạt nhân / Lượng vết ²³⁸U</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác (#atom) -->
+    <section id="atom" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Neptuni (<sup>237</sup>Np) &amp; Phân Rã Alpha</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng đồng vị <strong class="text-cherenkov-glow font-mono">²³⁷Np</strong> với hạt nhân gồm <strong class="text-rose-400">93 proton</strong> và <strong class="text-slate-300">144 neutron</strong>, cùng <strong class="text-cherenkov-teal">93 electron</strong> xếp trên 7 lớp vỏ trực quan: <span class="font-mono text-white">2, 8, 18, 32, 23, 8, 2</span> (tương ứng cấu hình thực nghiệm <span class="font-mono text-radiant-bright">[Rn] 5f⁴ 6d¹ 7s²</span>). Nhấp trực tiếp lên các quỹ đạo trên canvas hoặc chọn nút <span class="font-mono text-cherenkov-glow">Lớp 1</span> đến <span class="font-mono text-cherenkov-glow">Lớp 7</span> để xem chi tiết vùng hóa trị <span class="font-mono text-cherenkov-teal">7s² / 6d¹ / 5f⁴</span>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử 2D -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[510px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái hạt nhân & lớp vỏ trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-cherenkov-glow/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-cherenkov-glow" id="np-atom-title">Hạt nhân ²³⁷Np (93 p⁺, 144 n⁰) • 93 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="np-atom-sub">7 lớp vỏ: 2, 8, 18, 32, 23, 8, 2 • [Rn] 5f⁴ 6d¹ 7s²</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển: Tạm dừng/Tiếp tục, Tốc độ quay, Đặt lại 237Np & Phân rã Alpha -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="toggleNpAtomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg id="np-play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="6" y="4" width="4" height="16"></rect>
+                                        <rect x="14" y="4" width="4" height="16"></rect>
+                                    </svg>
+                                    <span id="np-play-label">Tạm dừng quay</span>
+                                </button>
+                                <button id="resetNp237Btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                        <path d="M3 3v5h5"></path>
+                                    </svg>
+                                    <span>Đặt lại về ²³⁷Np</span>
+                                </button>
+                            </div>
+
+                            <!-- Thanh trượt điều chỉnh tốc độ quay -->
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <label for="npSpeedSlider" class="font-medium">Tốc độ quay:</label>
+                                <input id="npSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-cherenkov cursor-pointer">
+                                <span id="npSpeedText" class="font-mono text-cherenkov-glow w-8">1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút kích hoạt mô phỏng Phân rã Alpha (237Np -> 233Pa + α ~4.79 MeV) -->
+                        <button id="emitNpAlphaBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-cherenkov-glow via-cherenkov-teal to-radiant hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_22px_rgba(56,189,248,0.35)]">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>Phân rã Alpha (²³⁷Np → ²³³Pa + α ~4.79 MeV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân & 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-cherenkov-glow to-radiant-bright"></span>
+                                <span id="np-nucleus-heading">Hạt nhân ²³⁷Np</span>
+                            </h3>
+                            <span id="np-nucleus-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-cherenkov/15 text-cherenkov-glow border border-cherenkov/35">Z = 93 • A = 237</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="np-proton-val" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">93</div>
+                                <div id="np-proton-sub" class="text-[11px] text-slate-500">Điện tích hạt nhân +93</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="np-neutron-val" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">144</div>
+                                <div id="np-neutron-sub" class="text-[11px] text-slate-500">Số khối A = 237</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">7 Lớp Vỏ Electron (2, 8, 18, 32, 23, 8, 2)</h3>
+                            <span class="text-xs text-slate-400">Nhấp chọn lớp</span>
+                        </div>
+                        <div id="np-shell-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Thông tin chi tiết phân lớp, số electron & vùng hóa trị -->
+                        <div id="np-shell-info" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-cherenkov-teal/35 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cherenkov-teal block mb-1">Lớp 7 (Lớp Q • Vùng hóa trị 7s² / 6d¹ / 5f⁴) — 2 electron hiển thị (7s²):</strong>
+                            Cấu hình thực nghiệm của nguyên tử Neptuni ở trạng thái cơ bản là <span class="font-mono text-radiant-bright">[Rn] 5f⁴ 6d¹ 7s²</span>. Các electron thuộc vùng hóa trị <span class="font-mono text-cherenkov-glow">7s²</span>, <span class="font-mono text-cherenkov-teal">6d¹</span> và <span class="font-mono text-radiant-bright">5f⁴</span> có mức năng lượng gần nhau, giúp Neptuni thể hiện dải trạng thái oxy hóa rộng từ <strong class="text-white font-mono">+3</strong> đến <strong class="text-white font-mono">+7</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú phân rã alpha ~4.79 MeV -> 233Pa -->
+                    <div id="np-decay-note" class="glass-panel rounded-2xl p-4 border-cherenkov-glow/30 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-cherenkov-glow block mb-1">Phân rã Alpha của ²³⁷Np (~4.79 MeV):</strong>
+                        Hạt nhân <span class="font-mono text-white">²³⁷Np</span> phát xạ hạt alpha (<span class="font-mono text-cherenkov-teal">⁴He²⁺</span>, năng lượng phân rã chính ~4.79 MeV) và chuyển hóa thành hạt nhân con <strong class="text-radiant-bright font-mono">²³³Pa</strong> (<span class="font-mono text-slate-200">91 proton, 142 neutron</span>), mở đầu cho chuỗi phân rã <span class="font-mono text-cherenkov-glow">4n + 1</span> (chuỗi Neptuni).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D (#lab) với 2 chế độ chuyển đổi -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cherenkov/10 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm mô phỏng 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Neptuni</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi giữa chế độ <strong class="text-white">Phân rã ²³⁷Np &amp; Hoạt độ riêng</strong> (<span class="font-mono text-cherenkov-glow">T₁/₂ ≈ 2.144 × 10⁶ năm</span>) và chế độ <strong class="text-white">Trạng thái oxy hóa Np(IV) / Np(V) / Np(VI) &amp; Chuỗi ²³⁸U → ²³⁹U → ²³⁹Np → ²³⁹Pu</strong>.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-panel self-start lg:self-auto gap-1">
+                    <button id="labModeDecayNpBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-glow to-cherenkov-teal text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Phân rã ²³⁷Np &amp; Hoạt độ riêng</span>
+                    </button>
+                    <button id="labModeChemNpBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <span>Oxy hóa Np(IV)/Np(V)/Np(VI) &amp; Chuỗi ²³⁹Np</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ 237Np & HOẠT ĐỘ RIÊNG -->
+            <div id="lab-panel-np-decay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas hiển thị trực quan phân rã 237Np và hạt nhân con 233Pa -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="np-decay-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="npDecayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-cherenkov-glow font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cherenkov-glow"></span> ²³⁷Np còn lại
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-radiant-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-radiant-bright"></span> Hạt nhân con ²³³Pa tích lũy
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Thanh trượt 0 đến 4 chu kỳ bán rã (0 đến 8.58 × 10^6 năm) -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                            <label for="npTimeSlider" class="font-semibold text-slate-200">
+                                Thời gian (0 – 4 T₁/₂ · 0 – 8.58 × 10⁶ năm, T₁/₂ ≈ 2.144 × 10⁶ năm):
+                            </label>
+                            <span id="npTimeReadout" class="font-mono font-bold text-cherenkov-glow">2.144 × 10⁶ năm (1.00 T₁/₂)</span>
+                        </div>
+                        <input id="npTimeSlider" type="range" min="0" max="4" step="0.05" value="1" class="w-full accent-cherenkov cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0 T₁/₂ (0 năm)</span>
+                            <span>1 T₁/₂ (2.14×10⁶n)</span>
+                            <span>2 T₁/₂ (4.29×10⁶n)</span>
+                            <span>3 T₁/₂ (6.43×10⁶n)</span>
+                            <span>4 T₁/₂ (8.58×10⁶n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Tỷ lệ 237Np còn lại, hạt nhân con 233Pa tích lũy, hoạt độ riêng & thanh tiến trình 2D -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cherenkov/15 border border-cherenkov/35 text-cherenkov-glow text-xs font-mono font-bold">
+                            ²³⁷Np (T₁/₂ ≈ 2.144 × 10⁶ NĂM) → ²³³Pa + α
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Tỷ Lệ <sup>237</sup>Np Còn Lại, Hạt Nhân Con <sup>233</sup>Pa &amp; Hoạt Độ Riêng</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-cherenkov-glow/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²³⁷Np còn lại</div>
+                                <div id="np-rem-pct" class="text-2xl font-mono font-bold text-cherenkov-glow mt-1">50.0%</div>
+                                <div id="np-cycles-label" class="text-[11px] text-slate-500 mt-0.5">1.00 chu kỳ bán rã</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-radiant-bright/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">Hạt nhân con ²³³Pa tích lũy</div>
+                                <div id="np-pa233-pct" class="text-2xl font-mono font-bold text-radiant-bright mt-1">50.0%</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Chuỗi 4n + 1 (Neptunium series)</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/90 border border-cherenkov-teal/30 rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs text-slate-400">Hoạt độ riêng tham khảo của ²³⁷Np</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Khoảng ~0.026 MBq/g (~26 kBq/g) ở t = 0</div>
+                            </div>
+                            <div id="np-spec-act" class="text-right font-mono text-sm sm:text-base font-bold text-cherenkov-teal">~13.0 kBq/g</div>
+                        </div>
+
+                        <!-- Thanh tiến trình 2D trực quan -->
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-cherenkov-glow font-semibold">²³⁷Np còn lại / Hoạt độ tương đối</span>
+                                    <span id="np-bar-rem-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="np-bar-rem" class="h-full bg-gradient-to-r from-cherenkov to-cherenkov-teal transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-radiant-bright font-semibold">Hạt nhân con ²³³Pa tích lũy</span>
+                                    <span id="np-bar-pa-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="np-bar-pa" class="h-full bg-gradient-to-r from-radiant to-radiant-bright transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: TRẠNG THÁI OXY HÓA Np(IV)/Np(V)/Np(VI) & CHUỖI 238U -> 239U -> 239Np -> 239Pu -->
+            <div id="lab-panel-np-chem" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas mô phỏng 2D trạng thái oxy hóa & chuỗi chuyển hóa -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="np-chem-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="npChemCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Chế độ đang chọn: <strong id="np-chem-badge" class="text-cherenkov-teal font-mono">NpO₂⁺ xanh ngọc lam đặc trưng (+5)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Nút chọn trạng thái oxy hóa / chuỗi hạt nhân -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Chọn trạng thái oxy hóa hoặc chuỗi hạt nhân:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button id="npOptNp4Btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-between">
+                                <span>1. Np⁴⁺ (xanh lục nhạt, +4)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            </button>
+                            <button id="npOptNp5Btn" type="button" class="px-3 py-2.5 rounded-xl border border-cherenkov-teal bg-cherenkov-teal/20 text-white font-bold text-xs transition-all flex items-center justify-between">
+                                <span>2. NpO₂⁺ (xanh ngọc lam đặc trưng, +5)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-cherenkov-teal"></span>
+                            </button>
+                            <button id="npOptNp6Btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-between">
+                                <span>3. NpO₂²⁺ (hồng đào/vàng nhạt, +6)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                            </button>
+                            <button id="npOptChainBtn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-between">
+                                <span>4. Chuỗi ²³⁸U → ²³⁹U → ²³⁹Np → ²³⁹Pu</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-radiant-bright"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hóa – hạt nhân tương ứng -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            HÓA HỌC Np(IV)/Np(V)/Np(VI) &amp; CHUỖI ²³⁹Np • 2D
+                        </div>
+
+                        <h3 id="np-chem-title" class="text-xl font-bold text-white">Ion Neptunyl NpO₂⁺ (+5) — Xanh Ngọc Lam Đặc Trưng</h3>
+
+                        <div id="np-chem-formula" class="font-mono text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-cherenkov-teal/35 text-cherenkov-teal">
+                            NpO₂⁺(aq) • Bền vững đáng kể trong dung dịch nước so với UO₂⁺
+                        </div>
+
+                        <p id="np-chem-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Khác với <span class="font-mono text-cherenkov-glow">UO₂⁺</span> vốn dễ dị phân trong dung dịch nước, ion neptunyl <strong class="text-cherenkov-teal font-mono">NpO₂⁺</strong> (số oxy hóa <strong class="text-white font-mono">+5</strong>) lại <strong class="text-white">bền vững hơn nhiều trong môi trường nước</strong> và mang sắc xanh ngọc lam đặc trưng, khiến <span class="font-mono text-cherenkov-glow">+5</span> trở thành trạng thái oxy hóa tiêu biểu nhất của Neptuni trong dung dịch.
+                        </p>
+
+                        <div id="np-chem-meta" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Cấu hình ion / trạng thái:</span>
+                                <span class="font-mono text-cherenkov-teal">Np(V) • tuyến tính O=Np=O⁺</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Tính chất dung dịch:</span>
+                                <span class="font-mono text-white">Ít dị phân hơn U(V); di chuyển linh động</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất, Ứng dụng, Bảng đối chiếu & An toàn (#properties) -->
+    <section id="properties" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Hóa tính • Chuỗi hạt nhân • Đối chiếu • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Ứng Dụng, Bảng Đối Chiếu &amp; An Toàn</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tổng hợp 4 thẻ nội dung trọng tâm về Neptuni (93 Np), bảng đối chiếu với Urani (92 U) và Plutoni (94 Pu), cùng lưu ý an toàn phóng xạ, hóa chất và hạt nhân.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ nội dung trọng tâm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-cherenkov-glow/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-cherenkov/15 border border-cherenkov/35 flex items-center justify-center text-cherenkov-glow mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"></ellipse>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"></ellipse>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Đa Thù Hình &amp; Hóa Học Đa Hóa Trị (+3 đến +7)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Neptuni thể hiện nhiều thù hình kim loại (trong đó pha <span class="font-mono text-cherenkov-glow">α-Np</span> trực thoi ở nhiệt độ phòng có khối lượng riêng cao <span class="font-mono text-cherenkov-teal">~20.45 g/cm³</span>) cùng dải số oxy hóa rộng từ <strong class="text-radiant-bright font-mono">+3</strong> đến <strong class="text-radiant-bright font-mono">+7</strong>. Điểm nổi bật là <strong class="text-cherenkov-teal font-mono">NpO₂⁺ (+5)</strong> bền vững trong dung dịch nước hơn hẳn <span class="font-mono text-slate-200">UO₂⁺</span>, bên cạnh các trạng thái <span class="font-mono text-cherenkov-glow">Np⁴⁺ (+4)</span> và <span class="font-mono text-white">NpO₂²⁺ (+6)</span>.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-radiant-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant/35 flex items-center justify-center text-radiant-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Hình Thành Trong Nhiên Liệu Hạt Nhân &amp; Chuỗi ²³⁹Np → ²³⁹Pu</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Trong lò phản ứng hạt nhân, <span class="font-mono text-cherenkov-glow">²³⁸U</span> bắt neutron tạo <span class="font-mono text-white">²³⁹U</span> (phân rã <span class="font-mono">β⁻</span>, T₁/₂ ≈ 23.5 phút) thành <strong class="text-radiant-bright font-mono">²³⁹Np</strong> (T₁/₂ ≈ 2.356 ngày), sau đó phân rã <span class="font-mono">β⁻</span> tiếp tạo <strong class="text-cherenkov-teal font-mono">²³⁹Pu</strong>. Đồng thời, <span class="font-mono text-cherenkov-glow">²³⁷Np</span> cũng hình thành gián tiếp qua các phản ứng neutron trên <span class="font-mono text-slate-200">²³⁵U</span> / <span class="font-mono text-slate-200">²³⁸U</span> hoặc phân rã <span class="font-mono text-slate-200">²⁴¹Am</span>.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-cherenkov-teal/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-cherenkov-teal/15 border border-cherenkov-teal/35 flex items-center justify-center text-cherenkov-teal mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Nghiên Cứu Hạt Nhân &amp; Đầu Dò Neutron / Nhiệt Điện</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Đồng vị <strong class="text-cherenkov-glow font-mono">²³⁷Np</strong> được ứng dụng trong <strong class="text-white">đầu dò / buồng ion hóa đo neutron năng lượng cao</strong> nhờ tiết diện phân hạch ngưỡng với neutron nhanh, phục vụ nghiên cứu vật lý hạt nhân và hóa học actini; ngoài ra, chiếu xạ <span class="font-mono text-cherenkov-glow">²³⁷Np</span> cũng là con đường tạo đồng vị <span class="font-mono text-cherenkov-teal">²³⁸Pu</span> dùng cho nguồn nhiệt đồng vị phóng xạ trong các sứ mệnh không gian.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-amber-400/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. Khó Khăn Tinh Chế &amp; Quản Lý Chất Thải Phóng Xạ Dài Hạn</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Do <span class="font-mono text-cherenkov-glow">²³⁷Np</span> có chu kỳ bán rã rất dài (<span class="font-mono text-white">~2.144 × 10⁶ năm</span>) và tồn tại ở nhiều trạng thái oxy hóa dễ chuyển hóa trong môi trường xử lý nhiên liệu đã qua sử dụng, việc tách chiết, tinh chế và đánh giá độ linh động trong địa chất / lưu trữ chất thải phóng xạ dài hạn (thuộc chuỗi <strong class="text-radiant-bright font-mono">4n + 1</strong> / <em>neptunium series</em>) đòi hỏi kiểm soát hóa học và phóng xạ chặt chẽ.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh giữa Neptuni (Np - 93), Urani (U - 92) và Plutoni (Pu - 94) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Bảng đối chiếu nguyên tố</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Neptuni (Np - 93), Urani (U - 92) &amp; Plutoni (Pu - 94)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-panel rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-cherenkov-glow font-bold bg-cherenkov/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-cherenkov/20 border border-cherenkov/40 font-mono">93 Np</span>
+                                        Neptuni
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant/40 font-mono">92 U</span>
+                                        Urani
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-cherenkov-teal font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-cherenkov-teal/20 border border-cherenkov-teal/40 font-mono">94 Pu</span>
+                                        Plutoni
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Số hiệu &amp; Cấu hình electron</td>
+                                <td class="py-3.5 px-5 font-mono text-cherenkov-glow font-semibold bg-cherenkov/5">Z = 93 • [Rn] 5f⁴ 6d¹ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 92 • [Rn] 5f³ 6d¹ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 94 • [Rn] 5f⁶ 7s²</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Trạng thái oxy hóa tiêu biểu</td>
+                                <td class="py-3.5 px-5 text-white bg-cherenkov/5">+3 đến +7; nổi bật <span class="font-mono text-cherenkov-teal">NpO₂⁺ (+5)</span> bền trong nước</td>
+                                <td class="py-3.5 px-5 text-slate-300">+3, +4, +5, +6; phổ biến <span class="font-mono text-cherenkov-glow">UO₂²⁺ (+6)</span> và <span class="font-mono text-slate-200">U⁴⁺</span></td>
+                                <td class="py-3.5 px-5 text-slate-300">+3, +4, +5, +6 (và +7); đa dạng phức hợp oxi hóa-khử</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đồng vị &amp; Chu kỳ bán rã</td>
+                                <td class="py-3.5 px-5 text-cherenkov-glow font-semibold bg-cherenkov/5"><span class="font-mono">²³⁷Np</span> (~2.144 × 10⁶ năm); <span class="font-mono">²³⁹Np</span> (~2.356 ngày)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²³⁸U</span> (~4.47 × 10⁹ năm); <span class="font-mono">²³⁵U</span> (~7.04 × 10⁸ năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²³⁹Pu</span> (~24,110 năm); <span class="font-mono">²³⁸Pu</span> (~87.7 năm)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Khối lượng riêng (tham khảo)</td>
+                                <td class="py-3.5 px-5 font-mono text-cherenkov-teal font-semibold bg-cherenkov/5">~20.45 g/cm³ (α trực thoi)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">~19.1 g/cm³</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">~19.8 g/cm³ (pha α đơn tà)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Vai trò &amp; Đặc điểm hạt nhân</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-cherenkov/5">Siêu urani đầu tiên; đầu dò neutron; trung gian chuỗi <span class="font-mono">²³⁹Np → ²³⁹Pu</span> &amp; quản lý thải phóng xạ</td>
+                                <td class="py-3.5 px-5 text-slate-300">Đồng vị tự nhiên chủ đạo; <span class="font-mono">²³⁵U</span> phân hạch nhiệt, <span class="font-mono">²³⁸U</span> tạo <span class="font-mono">²³⁹Pu</span></td>
+                                <td class="py-3.5 px-5 text-slate-300">Nhiên liệu phân hạch / nguồn nhiệt đồng vị (<span class="font-mono">²³⁸Pu</span>); kiểm soát hạt nhân khắt khe</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung An toàn phóng xạ, hóa chất kim loại/bột phóng xạ & kiểm soát hạt nhân -->
+            <div class="bg-gradient-to-r from-red-950/50 via-slate-900 to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="text-xl font-bold text-white">An Toàn Phóng Xạ, Hóa Chất Kim Loại / Bột Phóng Xạ &amp; Kiểm Soát Hạt Nhân</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Neptuni và các hợp chất của nó tiềm ẩn rủi ro cao về <strong class="text-cherenkov-glow">bức xạ alpha, beta và gamma</strong> (đặc biệt bức xạ gamma và beta từ các hạt nhân con cháu trong chuỗi phân rã như <span class="font-mono text-radiant-bright">²³³Pa</span>), <strong class="text-amber-300">độc tính phóng xạ và hóa học khi hít phải bụi/sol khí hoặc nuốt phải</strong> (cần tuyệt đối tránh hít/nuốt bụi phóng xạ, kiểm soát nguy cơ oxi hóa/cháy của kim loại hoặc bột mịn), cũng như yêu cầu nghiêm ngặt về <strong class="text-cherenkov-teal">kiểm soát vật liệu và an toàn hạt nhân</strong>. Mọi thao tác thực tế phải tiến hành trong <strong class="text-white">hộp găng tay kín khí (glovebox)</strong> tại cơ sở được cấp phép với thiết bị đo kiểm bức xạ, thông gió lọc và quy trình quản lý chất thải phóng xạ đạt chuẩn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-cherenkov/15 border border-cherenkov-glow/40 font-mono font-bold text-cherenkov-glow text-xs">93 Np</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Neptuni</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 mô phỏng HTML5 Canvas -->
+    <script>
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ PHỎNG NGUYÊN TỬ BOHR 2D (237Np) & PHÂN RÃ ALPHA (~4.79 MeV)
+        // =========================================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        // 7 lớp vỏ của nguyên tử Np (Z = 93): 2, 8, 18, 32, 23, 8, 2 (cấu hình thực nghiệm [Rn] 5f4 6d1 7s2)
+        const npShells = [
+            {
+                id: 0,
+                label: 'Lớp 1 (K)',
+                electrons: 2,
+                subshell: '1s²',
+                color: '#22d3ee',
+                speed: 1.65,
+                role: 'Lớp vỏ trong cùng gồm 2 electron 1s² chịu lực hút hạt nhân mạnh nhất (+93).'
+            },
+            {
+                id: 1,
+                label: 'Lớp 2 (L)',
+                electrons: 8,
+                subshell: '2s² 2p⁶',
+                color: '#38bdf8',
+                speed: -1.25,
+                role: 'Lớp vỏ bão hòa 8 electron (2s² 2p⁶), che chắn một phần điện tích hạt nhân cho các lớp vỏ phía ngoài.'
+            },
+            {
+                id: 2,
+                label: 'Lớp 3 (M)',
+                electrons: 18,
+                subshell: '3s² 3p⁶ 3d¹⁰',
+                color: '#818cf8',
+                speed: 0.98,
+                role: 'Lớp vỏ 18 electron hoàn chỉnh phân lớp 3d¹⁰ nằm sâu trong vùng lõi của nguyên tử siêu urani.'
+            },
+            {
+                id: 3,
+                label: 'Lớp 4 (N)',
+                electrons: 32,
+                subshell: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                color: '#2dd4bf',
+                speed: -0.78,
+                role: 'Lớp vỏ chứa đủ 32 electron (bao gồm phân lớp 4f¹⁴), tạo nền lõi ổn định bên trong.'
+            },
+            {
+                id: 4,
+                label: 'Lớp 5 (O • 5f⁴)',
+                electrons: 23,
+                subshell: '5s² 5p⁶ 5d¹⁰ 5f⁴',
+                color: '#c084fc',
+                speed: 0.62,
+                role: 'Lớp vỏ thứ 5 có 23 electron (gồm phân lớp 5f⁴); các electron 5f nằm gần mức năng lượng của 6d và 7s, tham gia vào dải số oxy hóa +3 đến +7.'
+            },
+            {
+                id: 5,
+                label: 'Lớp 6 (P • 6d¹)',
+                electrons: 8,
+                subshell: '6s² 6p⁶ 6d¹',
+                color: '#a855f7',
+                speed: -0.48,
+                role: 'Lớp vỏ thứ 6 có 8 electron (gồm phân lớp hóa trị 6d¹), phối hợp chặt chẽ cùng 7s² và 5f⁴ trong các liên kết và phản ứng oxy hóa-khử.'
+            },
+            {
+                id: 6,
+                label: 'Lớp 7 (Q • Hóa trị 7s²)',
+                electrons: 2,
+                subshell: '7s² (cùng 6d¹ / 5f⁴)',
+                color: '#2dd4bf',
+                speed: 0.36,
+                role: 'Cấu hình thực nghiệm của nguyên tử Neptuni ở trạng thái cơ bản là [Rn] 5f⁴ 6d¹ 7s². Các electron thuộc vùng hóa trị 7s², 6d¹ và 5f⁴ có mức năng lượng gần nhau, giúp Neptuni thể hiện dải trạng thái oxy hóa rộng từ +3 đến +7.'
+            }
+        ];
+
+        let isNpPlaying = true;
+        let npSpeed = 1.0;
+        let selectedNpShell = 6;
+        let lastNpAtomTs = 0;
+        let npShellAngles = npShells.map((_, i) => i * 0.78);
+
+        let isNpDecayedToPa233 = false;
+        let npAlphaParticle = null; // { x, y, vx, vy, trail: [] }
+        let npDecayWave = { radius: 0, alpha: 0 };
+
+        // 64 nucleon đại diện trong hạt nhân
+        const npNucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            npNucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 25
+            });
+        }
+
+        const npShellGridEl = document.getElementById('np-shell-grid');
+        const npShellInfoEl = document.getElementById('np-shell-info');
+        const npAtomTitleEl = document.getElementById('np-atom-title');
+        const npAtomSubEl = document.getElementById('np-atom-sub');
+        const npNucleusHeadingEl = document.getElementById('np-nucleus-heading');
+        const npNucleusBadgeEl = document.getElementById('np-nucleus-badge');
+        const npProtonValEl = document.getElementById('np-proton-val');
+        const npProtonSubEl = document.getElementById('np-proton-sub');
+        const npNeutronValEl = document.getElementById('np-neutron-val');
+        const npNeutronSubEl = document.getElementById('np-neutron-sub');
+        const npDecayNoteEl = document.getElementById('np-decay-note');
+
+        function renderNpShellGrid() {
+            npShellGridEl.innerHTML = '';
+            npShells.forEach((shell, idx) => {
+                const isSel = selectedNpShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                    isSel
+                        ? 'bg-slate-800 border-cherenkov-teal shadow-md'
+                        : 'bg-obsidian/80 hover:bg-slate-900 border-slate-800'
+                }`;
+                const shortName = `Lớp ${idx + 1}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 6px ${shell.color}"></span>
+                        <span class="text-[11px] font-bold text-white truncate">${shortName}</span>
+                    </div>
+                    <div class="font-mono text-xs text-cherenkov-glow mt-1">${shell.electrons} e⁻</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedNpShell = idx;
+                    renderNpShellGrid();
+                    npShellInfoEl.innerHTML = `<strong class="text-cherenkov-teal block mb-1">${shell.label} — ${shell.electrons} electron (<span class="font-mono">${shell.subshell}</span>):</strong>${shell.role}`;
+                });
+                npShellGridEl.appendChild(btn);
+            });
+        }
+
+        function syncNpNucleusUI() {
+            if (!isNpDecayedToPa233) {
+                npNucleusHeadingEl.textContent = 'Hạt nhân ²³⁷Np';
+                npNucleusBadgeEl.textContent = 'Z = 93 • A = 237';
+                npNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-cherenkov/15 text-cherenkov-glow border border-cherenkov/35';
+                npProtonValEl.textContent = '93';
+                npProtonSubEl.textContent = 'Điện tích hạt nhân +93';
+                npNeutronValEl.textContent = '144';
+                npNeutronSubEl.textContent = 'Số khối A = 237';
+                npAtomTitleEl.textContent = 'Hạt nhân ²³⁷Np (93 p⁺, 144 n⁰) • 93 e⁻';
+                npAtomSubEl.textContent = '7 lớp vỏ: 2, 8, 18, 32, 23, 8, 2 • [Rn] 5f⁴ 6d¹ 7s²';
+                npDecayNoteEl.innerHTML = `<strong class="text-cherenkov-glow block mb-1">Phân rã Alpha của ²³⁷Np (~4.79 MeV):</strong>Hạt nhân <span class="font-mono text-white">²³⁷Np</span> phát xạ hạt alpha (<span class="font-mono text-cherenkov-teal">⁴He²⁺</span>, năng lượng phân rã chính ~4.79 MeV) và chuyển hóa thành hạt nhân con <strong class="text-radiant-bright font-mono">²³³Pa</strong> (<span class="font-mono text-slate-200">91 proton, 142 neutron</span>), mở đầu cho chuỗi phân rã <span class="font-mono text-cherenkov-glow">4n + 1</span> (chuỗi Neptuni).`;
+            } else {
+                npNucleusHeadingEl.textContent = 'Hạt nhân con ²³³Pa (Sau phân rã α)';
+                npNucleusBadgeEl.textContent = 'Z = 91 • A = 233';
+                npNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/50';
+                npProtonValEl.textContent = '91';
+                npProtonSubEl.textContent = 'Giảm 2 proton (theo hạt α)';
+                npNeutronValEl.textContent = '142';
+                npNeutronSubEl.textContent = 'Giảm 2 neutron (số khối A = 233)';
+                npAtomTitleEl.textContent = 'Hạt nhân con ²³³Pa (91 p⁺, 142 n⁰) + Hạt α (~4.79 MeV)';
+                npAtomSubEl.textContent = '²³⁷Np → ²³³Pa + α ~4.79 MeV • Chuyển sang ²³³Pa';
+                npDecayNoteEl.innerHTML = `<strong class="text-radiant-bright block mb-1">Đã chuyển sang ²³³Pa (91 proton, 142 neutron):</strong>Hạt alpha (<span class="font-mono text-cherenkov-teal">⁴He²⁺</span>, ~4.79 MeV) mang theo 2 proton và 2 neutron, tạo hạt nhân con <strong class="text-cherenkov-glow font-mono">²³³Pa</strong>. Nhấp <em>Đặt lại về ²³⁷Np</em> để quay về hạt nhân mẹ.`;
+            }
+        }
+
+        document.getElementById('emitNpAlphaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const angle = -0.58;
+            const speed = 245;
+
+            isNpDecayedToPa233 = true;
+            npAlphaParticle = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                trail: []
+            };
+            npDecayWave = { radius: 18, alpha: 0.95 };
+            syncNpNucleusUI();
+        });
+
+        document.getElementById('resetNp237Btn').addEventListener('click', () => {
+            isNpDecayedToPa233 = false;
+            npAlphaParticle = null;
+            npDecayWave = { radius: 0, alpha: 0 };
+            syncNpNucleusUI();
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastNpAtomTs) lastNpAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastNpAtomTs) / 1000);
+            lastNpAtomTs = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (npShells.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Trục tọa độ nền
+            atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isNpPlaying) {
+                npShells.forEach((s, i) => {
+                    npShellAngles[i] += s.speed * npSpeed * dt;
+                });
+            }
+
+            // Sóng lan tỏa phân rã alpha
+            if (npDecayWave.alpha > 0) {
+                npDecayWave.radius += dt * 195;
+                npDecayWave.alpha = Math.max(0, npDecayWave.alpha - dt * 0.75);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, npDecayWave.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(45, 212, 191, ${npDecayWave.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 7 lớp vỏ & các electron
+            npShells.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSel = selectedNpShell === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isSel ? shell.color : 'rgba(148, 163, 184, 0.22)';
+                atomCtx.lineWidth = isSel ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const eRadius = (idx === 4 || idx === 5 || idx === 6) ? 3.9 : (shell.electrons > 20 ? 2.3 : 2.9);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = npShellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isSel ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGrad = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            nucGrad.addColorStop(0, isNpDecayedToPa233 ? 'rgba(192, 132, 252, 0.65)' : 'rgba(45, 212, 191, 0.65)');
+            nucGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.22)');
+            nucGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGrad;
+            atomCtx.fill();
+
+            // Vẽ nucleon
+            npNucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(isNpDecayedToPa233 ? '²³³Pa' : '²³⁷Np', cx, cy);
+
+            // Vẽ hạt alpha bứt ra kèm vệt
+            if (npAlphaParticle) {
+                npAlphaParticle.trail.push({ x: npAlphaParticle.x, y: npAlphaParticle.y });
+                if (npAlphaParticle.trail.length > 26) npAlphaParticle.trail.shift();
+
+                npAlphaParticle.x += npAlphaParticle.vx * dt;
+                npAlphaParticle.y += npAlphaParticle.vy * dt;
+
+                for (let t = 0; t < npAlphaParticle.trail.length; t++) {
+                    const pt = npAlphaParticle.trail[t];
+                    const ratio = (t + 1) / npAlphaParticle.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(45, 212, 191, ${ratio * 0.6})`;
+                    atomCtx.fill();
+                }
+
+                const ax = npAlphaParticle.x;
+                const ay = npAlphaParticle.y;
+                const alphaDots = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+                alphaDots.forEach(o => {
+                    atomCtx.beginPath();
+                    atomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    atomCtx.fill();
+                });
+
+                atomCtx.fillStyle = '#2dd4bf';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('α (~4.79 MeV)', Math.min(width - 105, ax + 10), Math.max(20, ay - 8));
+
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    npAlphaParticle.x = cx;
+                    npAlphaParticle.y = cy;
+                    npAlphaParticle.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp chọn lớp vỏ trực tiếp trên canvas
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (npShells.length - 1);
+
+            let closest = -1;
+            let minDiff = 16;
+            npShells.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedNpShell = closest;
+                renderNpShellGrid();
+                const s = npShells[closest];
+                npShellInfoEl.innerHTML = `<strong class="text-cherenkov-teal block mb-1">${s.label} — ${s.electrons} electron (<span class="font-mono">${s.subshell}</span>):</strong>${s.role}`;
+            }
+        });
+
+        const toggleNpAtomBtn = document.getElementById('toggleNpAtomBtn');
+        const npPlayLabelEl = document.getElementById('np-play-label');
+        const npSpeedSlider = document.getElementById('npSpeedSlider');
+        const npSpeedText = document.getElementById('npSpeedText');
+
+        toggleNpAtomBtn.addEventListener('click', () => {
+            isNpPlaying = !isNpPlaying;
+            npPlayLabelEl.textContent = isNpPlaying ? 'Tạm dừng quay' : 'Tiếp tục quay';
+        });
+
+        npSpeedSlider.addEventListener('input', (e) => {
+            npSpeed = parseFloat(e.target.value);
+            npSpeedText.textContent = npSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2D (#lab) — CHUYỂN ĐỔI 2 CHẾ ĐỘ
+        // =========================================================================
+        const labModeDecayNpBtn = document.getElementById('labModeDecayNpBtn');
+        const labModeChemNpBtn = document.getElementById('labModeChemNpBtn');
+        const labPanelNpDecay = document.getElementById('lab-panel-np-decay');
+        const labPanelNpChem = document.getElementById('lab-panel-np-chem');
+
+        labModeDecayNpBtn.addEventListener('click', () => {
+            labPanelNpDecay.classList.remove('hidden');
+            labPanelNpChem.classList.add('hidden');
+            labModeDecayNpBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-glow to-cherenkov-teal text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeChemNpBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeNpDecayCanvas();
+        });
+
+        labModeChemNpBtn.addEventListener('click', () => {
+            labPanelNpChem.classList.remove('hidden');
+            labPanelNpDecay.classList.add('hidden');
+            labModeChemNpBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-glow to-cherenkov-teal text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeDecayNpBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeNpChemCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã 237Np & Hoạt độ riêng (T1/2 ≈ 2.144 × 10^6 năm) ---
+        const npDecayCanvas = document.getElementById('npDecayCanvas');
+        const npDecayCtx = npDecayCanvas.getContext('2d');
+        const npDecayCanvasBox = document.getElementById('np-decay-canvas-box');
+        const npTimeSlider = document.getElementById('npTimeSlider');
+        const npTimeReadout = document.getElementById('npTimeReadout');
+        const npRemPctEl = document.getElementById('np-rem-pct');
+        const npCyclesLabelEl = document.getElementById('np-cycles-label');
+        const npPa233PctEl = document.getElementById('np-pa233-pct');
+        const npSpecActEl = document.getElementById('np-spec-act');
+        const npBarRemLabel = document.getElementById('np-bar-rem-label');
+        const npBarPaLabel = document.getElementById('np-bar-pa-label');
+        const npBarRem = document.getElementById('np-bar-rem');
+        const npBarPa = document.getElementById('np-bar-pa');
+
+        const T_HALF_NP237_YEARS = 2.144e6;
+        const SPEC_ACT_NP237_KBQ_PER_G = 26.1; // ~0.026 MBq/g (~26 kBq/g)
+
+        const npSampleNodes = [];
+        for (let i = 0; i < 120; i++) {
+            npSampleNodes.push({
+                nx: ((i % 15) + 0.5) / 15,
+                ny: (Math.floor(i / 15) + 0.5) / 8,
+                threshold: (i + 0.5) / 120
+            });
+        }
+
+        function updateNpDecaySim() {
+            const cycles = parseFloat(npTimeSlider.value);
+            const years = cycles * T_HALF_NP237_YEARS;
+            const remFrac = Math.pow(0.5, cycles);
+            const paFrac = 1 - remFrac;
+            const remStr = `${(remFrac * 100).toFixed(1)}%`;
+            const paStr = `${(paFrac * 100).toFixed(1)}%`;
+            const actKbg = SPEC_ACT_NP237_KBQ_PER_G * remFrac;
+
+            npTimeReadout.textContent = `${years.toExponential(2)} năm (${cycles.toFixed(2)} T₁/₂)`;
+            npRemPctEl.textContent = remStr;
+            npCyclesLabelEl.textContent = `${cycles.toFixed(2)} chu kỳ bán rã`;
+            npPa233PctEl.textContent = paStr;
+            npSpecActEl.textContent = `~${actKbg.toFixed(1)} kBq/g`;
+
+            npBarRemLabel.textContent = remStr;
+            npBarPaLabel.textContent = paStr;
+            npBarRem.style.width = remStr;
+            npBarPa.style.width = paStr;
+
+            renderNpDecayCanvas(paFrac);
+        }
+
+        function resizeNpDecayCanvas() {
+            const rect = npDecayCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            npDecayCanvas.width = rect.width * dpr;
+            npDecayCanvas.height = rect.height * dpr;
+            npDecayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateNpDecaySim();
+        }
+
+        function renderNpDecayCanvas(paFrac) {
+            const width = npDecayCanvasBox.clientWidth;
+            const height = npDecayCanvasBox.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            npDecayCtx.clearRect(0, 0, width, height);
+
+            const padX = 34;
+            const padT = 56;
+            const padB = 34;
+            const w = width - padX * 2;
+            const h = height - padT - padB;
+
+            npDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            npDecayCtx.lineWidth = 1.5;
+            npDecayCtx.beginPath();
+            npDecayCtx.roundRect(padX, padT, w, h, 16);
+            npDecayCtx.stroke();
+
+            npSampleNodes.forEach((node, idx) => {
+                const isPa233 = node.threshold <= paFrac;
+                const jx = Math.sin(idx * 19.37) * 5;
+                const jy = Math.cos(idx * 29.11) * 5;
+                const x = padX + node.nx * w + jx;
+                const y = padT + node.ny * h + jy;
+
+                npDecayCtx.beginPath();
+                npDecayCtx.arc(x, y, 5.2, 0, Math.PI * 2);
+                npDecayCtx.fillStyle = isPa233 ? '#c084fc' : '#7dd3fc';
+                npDecayCtx.fill();
+            });
+
+            npDecayCtx.fillStyle = '#94a3b8';
+            npDecayCtx.font = '11px "Inter", sans-serif';
+            npDecayCtx.textAlign = 'center';
+            npDecayCtx.fillText('120 hạt nhân đại diện (Xanh dương nhạt: ²³⁷Np còn lại • Tím: Hạt nhân con ²³³Pa tích lũy)', width / 2, height - 12);
+        }
+
+        npTimeSlider.addEventListener('input', updateNpDecaySim);
+
+        // --- Chế độ 2: Trạng thái oxy hóa Np(IV)/Np(V)/Np(VI) & Chuỗi 238U -> 239U -> 239Np -> 239Pu ---
+        const npChemCanvas = document.getElementById('npChemCanvas');
+        const npChemCtx = npChemCanvas.getContext('2d');
+        const npChemCanvasBox = document.getElementById('np-chem-canvas-box');
+        const npOptNp4Btn = document.getElementById('npOptNp4Btn');
+        const npOptNp5Btn = document.getElementById('npOptNp5Btn');
+        const npOptNp6Btn = document.getElementById('npOptNp6Btn');
+        const npOptChainBtn = document.getElementById('npOptChainBtn');
+
+        const npChemBadgeEl = document.getElementById('np-chem-badge');
+        const npChemTitleEl = document.getElementById('np-chem-title');
+        const npChemFormulaEl = document.getElementById('np-chem-formula');
+        const npChemDescEl = document.getElementById('np-chem-desc');
+        const npChemMetaEl = document.getElementById('np-chem-meta');
+
+        let activeNpChem = 'np5'; // 'np4' | 'np5' | 'np6' | 'chain'
+        let lastNpChemTs = 0;
+
+        function setNpChemMode(mode) {
+            activeNpChem = mode;
+
+            const resetClass = 'px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-between';
+            npOptNp4Btn.className = mode === 'np4'
+                ? 'px-3 py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-white font-bold text-xs transition-all flex items-center justify-between'
+                : resetClass;
+            npOptNp5Btn.className = mode === 'np5'
+                ? 'px-3 py-2.5 rounded-xl border border-cherenkov-teal bg-cherenkov-teal/20 text-white font-bold text-xs transition-all flex items-center justify-between'
+                : resetClass;
+            npOptNp6Btn.className = mode === 'np6'
+                ? 'px-3 py-2.5 rounded-xl border border-rose-300 bg-rose-400/20 text-white font-bold text-xs transition-all flex items-center justify-between'
+                : resetClass;
+            npOptChainBtn.className = mode === 'chain'
+                ? 'px-3 py-2.5 rounded-xl border border-radiant-bright bg-radiant/20 text-white font-bold text-xs transition-all flex items-center justify-between'
+                : resetClass;
+
+            if (mode === 'np4') {
+                npChemBadgeEl.textContent = 'Np⁴⁺ xanh lục nhạt (+4)';
+                npChemTitleEl.textContent = 'Ion Np⁴⁺ (+4) — Sắc Xanh Lục Nhạt Trong Môi Trường Khử / Axit';
+                npChemFormulaEl.textContent = 'Np⁴⁺(aq) • Cấu hình 5f³ • Dễ bị oxi hóa lên NpO₂⁺ (+5)';
+                npChemDescEl.innerHTML = 'Ion <strong class="text-emerald-300 font-mono">Np⁴⁺</strong> (số oxy hóa <strong class="text-white font-mono">+4</strong>, cấu hình <span class="font-mono text-cherenkov-glow">5f³</span>) có màu xanh lục nhạt trong dung dịch axit và dễ bị oxi hóa khi tiếp xúc với không khí hoặc tác nhân oxi hóa để chuyển sang <span class="font-mono text-cherenkov-teal">NpO₂⁺ (+5)</span>.';
+                npChemMetaEl.innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-400">Trạng thái oxy hóa:</span><span class="font-mono text-emerald-300">+4 (Np⁴⁺, 5f³)</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Màu dung dịch đặc trưng:</span><span class="font-mono text-white">Xanh lục nhạt</span></div>
+                `;
+            } else if (mode === 'np5') {
+                npChemBadgeEl.textContent = 'NpO₂⁺ xanh ngọc lam đặc trưng (+5)';
+                npChemTitleEl.textContent = 'Ion Neptunyl NpO₂⁺ (+5) — Xanh Ngọc Lam Đặc Trưng';
+                npChemFormulaEl.textContent = 'NpO₂⁺(aq) • Bền vững đáng kể trong dung dịch nước so với UO₂⁺';
+                npChemDescEl.innerHTML = 'Khác với <span class="font-mono text-cherenkov-glow">UO₂⁺</span> vốn dễ dị phân trong dung dịch nước, ion neptunyl <strong class="text-cherenkov-teal font-mono">NpO₂⁺</strong> (số oxy hóa <strong class="text-white font-mono">+5</strong>) lại <strong class="text-white">bền vững hơn nhiều trong môi trường nước</strong> và mang sắc xanh ngọc lam đặc trưng, khiến <span class="font-mono text-cherenkov-glow">+5</span> trở thành trạng thái oxy hóa tiêu biểu nhất của Neptuni trong dung dịch.';
+                npChemMetaEl.innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-400">Trạng thái oxy hóa:</span><span class="font-mono text-cherenkov-teal">+5 (NpO₂⁺, cấu trúc tuyến tính)</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Màu dung dịch đặc trưng:</span><span class="font-mono text-white">Xanh ngọc lam</span></div>
+                `;
+            } else if (mode === 'np6') {
+                npChemBadgeEl.textContent = 'NpO₂²⁺ hồng đào/vàng nhạt (+6)';
+                npChemTitleEl.textContent = 'Ion Neptunyl NpO₂²⁺ (+6) — Sắc Hồng Đào / Vàng Nhạt';
+                npChemFormulaEl.textContent = 'NpO₂²⁺(aq) • Trạng thái +6 tương đồng cấu trúc ion uranyl UO₂²⁺';
+                npChemDescEl.innerHTML = 'Trong môi trường oxi hóa mạnh, Neptuni đạt số oxy hóa <strong class="text-rose-200 font-mono">+6</strong> dưới dạng ion tuyến tính <strong class="text-white font-mono">NpO₂²⁺</strong> (thường có sắc hồng đào / vàng nhạt tùy nồng độ và phối tử), tương đồng về hình học phối trí với ion uranyl <span class="font-mono text-cherenkov-glow">UO₂²⁺</span>.';
+                npChemMetaEl.innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-400">Trạng thái oxy hóa:</span><span class="font-mono text-rose-200">+6 (NpO₂²⁺, 5f¹)</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Màu dung dịch đặc trưng:</span><span class="font-mono text-white">Hồng đào / vàng nhạt</span></div>
+                `;
+            } else {
+                npChemBadgeEl.textContent = 'Chuỗi ²³⁸U → ²³⁹U → ²³⁹Np → ²³⁹Pu';
+                npChemTitleEl.textContent = 'Chuỗi Bắt Neutron & Phân Rã β⁻: ²³⁸U → ²³⁹U → ²³⁹Np → ²³⁹Pu';
+                npChemFormulaEl.textContent = '²³⁸U(n,γ)²³⁹U —(β⁻, 23.5m)→ ²³⁹Np —(β⁻, 2.36d)→ ²³⁹Pu';
+                npChemDescEl.innerHTML = 'Khi <strong class="text-cherenkov-glow font-mono">²³⁸U</strong> bắt neutron tạo <strong class="text-white font-mono">²³⁹U</strong> (phân rã <span class="font-mono">β⁻</span>, T₁/₂ ≈ 23.5 phút), hạt nhân chuyển thành <strong class="text-radiant-bright font-mono">²³⁹Np</strong> (T₁/₂ ≈ 2.356 ngày), rồi tiếp tục phân rã <span class="font-mono">β⁻</span> thành <strong class="text-cherenkov-teal font-mono">²³⁹Pu</strong> — con đường hạt nhân cốt lõi hình thành Plutoni-239 trong lò phản ứng.';
+                npChemMetaEl.innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-400">Đồng vị trung gian:</span><span class="font-mono text-radiant-bright">²³⁹Np (T₁/₂ ≈ 2.356 ngày, β⁻)</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Sản phẩm cuối chuỗi:</span><span class="font-mono text-cherenkov-teal">²³⁹Pu (T₁/₂ ≈ 24,110 năm)</span></div>
+                `;
+            }
+        }
+
+        npOptNp4Btn.addEventListener('click', () => setNpChemMode('np4'));
+        npOptNp5Btn.addEventListener('click', () => setNpChemMode('np5'));
+        npOptNp6Btn.addEventListener('click', () => setNpChemMode('np6'));
+        npOptChainBtn.addEventListener('click', () => setNpChemMode('chain'));
+
+        function resizeNpChemCanvas() {
+            const rect = npChemCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            npChemCanvas.width = rect.width * dpr;
+            npChemCanvas.height = rect.height * dpr;
+            npChemCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawNpChemSimulation(timestamp) {
+            if (!lastNpChemTs) lastNpChemTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastNpChemTs) / 1000);
+            lastNpChemTs = timestamp;
+
+            if (!labPanelNpChem.classList.contains('hidden')) {
+                const width = npChemCanvasBox.clientWidth;
+                const height = npChemCanvasBox.clientHeight;
+                npChemCtx.clearRect(0, 0, width, height);
+
+                const padX = 32;
+                const padT = 56;
+                const padB = 34;
+                const bx = padX + 14;
+                const by = padT + 14;
+                const bw = width - (padX + 14) * 2;
+                const bh = height - padT - padB - 18;
+
+                npChemCtx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+                npChemCtx.lineWidth = 2;
+                npChemCtx.beginPath();
+                npChemCtx.roundRect(bx, by, bw, bh, 16);
+                npChemCtx.stroke();
+
+                const midX = bx + bw / 2;
+                const midY = by + bh / 2;
+
+                if (activeNpChem === 'np4') {
+                    // Np4+ xanh lục nhạt
+                    npChemCtx.fillStyle = 'rgba(52, 211, 153, 0.10)';
+                    npChemCtx.fillRect(bx + 2, by + bh * 0.25, bw - 4, bh * 0.75 - 2);
+
+                    const bobY = midY + Math.sin(timestamp * 0.003) * 4;
+                    npChemCtx.beginPath();
+                    npChemCtx.arc(midX, bobY, 34, 0, Math.PI * 2);
+                    npChemCtx.fillStyle = 'rgba(52, 211, 153, 0.24)';
+                    npChemCtx.fill();
+                    npChemCtx.strokeStyle = '#34d399';
+                    npChemCtx.lineWidth = 2.2;
+                    npChemCtx.stroke();
+
+                    npChemCtx.fillStyle = '#ffffff';
+                    npChemCtx.font = 'bold 13px "JetBrains Mono", monospace';
+                    npChemCtx.textAlign = 'center';
+                    npChemCtx.textBaseline = 'middle';
+                    npChemCtx.fillText('Np⁴⁺', midX, bobY);
+
+                    npChemCtx.fillStyle = '#6ee7b7';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('ION Np⁴⁺ (+4) • XANH LỤC NHẠT (5f³)', midX, by + bh - 14);
+                } else if (activeNpChem === 'np5') {
+                    // NpO2+ xanh ngọc lam đặc trưng
+                    npChemCtx.fillStyle = 'rgba(45, 212, 191, 0.11)';
+                    npChemCtx.fillRect(bx + 2, by + bh * 0.25, bw - 4, bh * 0.75 - 2);
+
+                    const bobY = midY + Math.sin(timestamp * 0.003) * 4;
+                    npChemCtx.strokeStyle = '#2dd4bf';
+                    npChemCtx.lineWidth = 3;
+                    npChemCtx.beginPath();
+                    npChemCtx.moveTo(midX - 46, bobY);
+                    npChemCtx.lineTo(midX + 46, bobY);
+                    npChemCtx.stroke();
+
+                    npChemCtx.beginPath();
+                    npChemCtx.arc(midX, bobY, 20, 0, Math.PI * 2);
+                    npChemCtx.fillStyle = 'rgba(45, 212, 191, 0.28)';
+                    npChemCtx.fill();
+                    npChemCtx.strokeStyle = '#2dd4bf';
+                    npChemCtx.lineWidth = 2;
+                    npChemCtx.stroke();
+
+                    [-46, 46].forEach(dx => {
+                        npChemCtx.beginPath();
+                        npChemCtx.arc(midX + dx, bobY, 12, 0, Math.PI * 2);
+                        npChemCtx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+                        npChemCtx.fill();
+                        npChemCtx.strokeStyle = '#7dd3fc';
+                        npChemCtx.lineWidth = 1.8;
+                        npChemCtx.stroke();
+
+                        npChemCtx.fillStyle = '#ffffff';
+                        npChemCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                        npChemCtx.textAlign = 'center';
+                        npChemCtx.textBaseline = 'middle';
+                        npChemCtx.fillText('O', midX + dx, bobY);
+                    });
+
+                    npChemCtx.fillStyle = '#ffffff';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('Np', midX, bobY);
+
+                    npChemCtx.fillStyle = '#2dd4bf';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('ION NEPTUNYL NpO₂⁺ (+5) • XANH NGỌC LAM ĐẶC TRƯNG', midX, by + bh - 14);
+                } else if (activeNpChem === 'np6') {
+                    // NpO2^2+ hồng đào/vàng nhạt
+                    npChemCtx.fillStyle = 'rgba(251, 207, 232, 0.08)';
+                    npChemCtx.fillRect(bx + 2, by + bh * 0.25, bw - 4, bh * 0.75 - 2);
+
+                    const bobY = midY + Math.sin(timestamp * 0.003) * 4;
+                    npChemCtx.strokeStyle = '#f9a8d4';
+                    npChemCtx.lineWidth = 3;
+                    npChemCtx.beginPath();
+                    npChemCtx.moveTo(midX - 46, bobY);
+                    npChemCtx.lineTo(midX + 46, bobY);
+                    npChemCtx.stroke();
+
+                    npChemCtx.beginPath();
+                    npChemCtx.arc(midX, bobY, 20, 0, Math.PI * 2);
+                    npChemCtx.fillStyle = 'rgba(244, 114, 182, 0.24)';
+                    npChemCtx.fill();
+                    npChemCtx.strokeStyle = '#f9a8d4';
+                    npChemCtx.lineWidth = 2;
+                    npChemCtx.stroke();
+
+                    [-46, 46].forEach(dx => {
+                        npChemCtx.beginPath();
+                        npChemCtx.arc(midX + dx, bobY, 12, 0, Math.PI * 2);
+                        npChemCtx.fillStyle = 'rgba(253, 230, 138, 0.22)';
+                        npChemCtx.fill();
+                        npChemCtx.strokeStyle = '#fde68a';
+                        npChemCtx.lineWidth = 1.8;
+                        npChemCtx.stroke();
+
+                        npChemCtx.fillStyle = '#ffffff';
+                        npChemCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                        npChemCtx.textAlign = 'center';
+                        npChemCtx.textBaseline = 'middle';
+                        npChemCtx.fillText('O', midX + dx, bobY);
+                    });
+
+                    npChemCtx.fillStyle = '#ffffff';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('Np', midX, bobY);
+
+                    npChemCtx.fillStyle = '#f9a8d4';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('ION NEPTUNYL NpO₂²⁺ (+6) • HỒNG ĐÀO / VÀNG NHẠT', midX, by + bh - 14);
+                } else {
+                    // Chuỗi 238U -> 239U -> 239Np -> 239Pu
+                    const steps = [
+                        { label: '²³⁸U', sub: '+n', col: '#7dd3fc' },
+                        { label: '²³⁹U', sub: 'β⁻ 23.5m', col: '#38bdf8' },
+                        { label: '²³⁹Np', sub: 'β⁻ 2.36d', col: '#c084fc' },
+                        { label: '²³⁹Pu', sub: '24,110y', col: '#2dd4bf' }
+                    ];
+                    const spanW = bw - 48;
+                    const stepGap = spanW / (steps.length - 1);
+                    const startX = bx + 24;
+                    const activeIdx = Math.floor((timestamp * 0.0012) % steps.length);
+
+                    steps.forEach((st, idx) => {
+                        const sx = startX + idx * stepGap;
+                        const isCur = idx === activeIdx;
+
+                        if (idx < steps.length - 1) {
+                            npChemCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+                            npChemCtx.lineWidth = 2;
+                            npChemCtx.beginPath();
+                            npChemCtx.moveTo(sx + 18, midY - 6);
+                            npChemCtx.lineTo(sx + stepGap - 18, midY - 6);
+                            npChemCtx.stroke();
+
+                            npChemCtx.fillStyle = '#94a3b8';
+                            npChemCtx.font = '9px "JetBrains Mono", monospace';
+                            npChemCtx.textAlign = 'center';
+                            npChemCtx.fillText(st.sub, sx + stepGap / 2, midY - 18);
+                        }
+
+                        npChemCtx.beginPath();
+                        npChemCtx.arc(sx, midY - 6, isCur ? 21 : 17, 0, Math.PI * 2);
+                        npChemCtx.fillStyle = isCur ? 'rgba(192, 132, 252, 0.28)' : 'rgba(15, 23, 42, 0.9)';
+                        npChemCtx.fill();
+                        npChemCtx.strokeStyle = st.col;
+                        npChemCtx.lineWidth = isCur ? 2.6 : 1.8;
+                        npChemCtx.stroke();
+
+                        npChemCtx.fillStyle = '#ffffff';
+                        npChemCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                        npChemCtx.textAlign = 'center';
+                        npChemCtx.textBaseline = 'middle';
+                        npChemCtx.fillText(st.label, sx, midY - 6);
+                    });
+
+                    npChemCtx.fillStyle = '#c084fc';
+                    npChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    npChemCtx.fillText('CHUỖI ²³⁸U → ²³⁹U → ²³⁹Np (β⁻) → ²³⁹Pu', midX, by + bh - 14);
+                }
+
+                npChemCtx.fillStyle = '#94a3b8';
+                npChemCtx.font = '11px "Inter", sans-serif';
+                npChemCtx.textAlign = 'center';
+                npChemCtx.fillText('Mô phỏng trực quan 2D trạng thái oxy hóa Neptuni & chuỗi chuyển hóa ²³⁹Np', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawNpChemSimulation);
+        }
+
+        // Xử lý thay đổi kích thước cửa sổ cho toàn bộ Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeNpDecayCanvas();
+            resizeNpChemCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web & mô phỏng sau khi tải trang
+        window.onload = function () {
+            renderNpShellGrid();
+            syncNpNucleusUI();
+            setNpChemMode('np5');
+
+            resizeAtomCanvas();
+            resizeNpDecayCanvas();
+            resizeNpChemCanvas();
+
+            updateNpDecaySim();
+
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawNpChemSimulation);
+        };
+    </script>
+</body>
+</html>
